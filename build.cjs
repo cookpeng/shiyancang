@@ -9,4 +9,5 @@ for(const [sub,entry] of [['','main.tsx'],['optics/','experiment.js']]){
 }
 
 fs.copyFileSync('style.css',path.join(out,'style.css'))
+fs.copyFileSync('LICENSE',path.join(out,'LICENSE'))
 fs.writeFileSync(path.join(out,'licenses.txt'),['three','react','react-dom','scheduler'].map(p=>p+'\n'+fs.readFileSync('node_modules/'+p+'/LICENSE','utf8')).join('\n\n'))
