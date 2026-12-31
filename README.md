@@ -14,6 +14,8 @@
 
 拖动或使用方向键旋转。双击或按 Home 复位。光学模型另支持上下移动鼠标改变入射角。手机可横向拖动旋转，纵向滚动页面。
 
+右上角的 GitHub 按钮在新标签页打开[实验仓源码](https://github.com/cookpeng/shiyancang)。首页打开时向 GitHub 公共 API 读取 Star 数量，页面可见时每两分钟更新，从仓库返回或网络恢复时重新读取。无需令牌。断网或请求受限时保留上次成功获取的数字，悬停可查看缓存时间。没有缓存时显示短横线，实验仍可离线使用。
+
 ## 展示范围
 
 - 首页的光学模型根据入射角和折射率计算两次折射。为便于观察，放大了不同颜色之间的折射率差，不能据此测量玻璃的实际色散。
@@ -24,6 +26,7 @@
 ## 项目结构
 
 - main.tsx 和 catalog.ts 管理首页、目录筛选、收藏与最近浏览。记录保存在本机浏览器中。
+- GitHubStars.tsx 管理仓库链接、星标数和本地缓存。GitHub 图标来自 [Primer Octicons](https://github.com/primer/octicons)，许可见 [OCTICONS-LICENSE](OCTICONS-LICENSE)。
 - hero.js 管理轮播、输入和渲染。models.js 定义三维场景和不支持 WebGL 2 时的投影绘制。prism.js 绘制与三棱镜对齐的光路和玻璃反光。
 - sky.ts 绘制公式背景，subjects.js 绘制学科卡片。
 - optics 为独立实验页。build.cjs 分别打包首页和实验，进入实验时才加载实验代码。

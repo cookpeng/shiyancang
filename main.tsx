@@ -4,6 +4,7 @@ import {mountShowcase} from './hero'
 import {nightSky} from './sky'
 import {draw} from './subjects'
 import {data,grades} from './catalog'
+import {GitHubStars} from './GitHubStars'
 const subjects=['物理','化学','生物学']
 const icon={
   search:'M16.6 16.6 21 21M18.5 10.5a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
@@ -69,7 +70,8 @@ function App(){
       <Logo/>
       <nav><button className="active" onClick={()=>window.scrollTo(0,0)}>首页</button><button onClick={()=>open()}>实验目录</button><button onClick={()=>open('最近浏览')}>我的记录</button></nav>
       <div className="tools"><button className="search" aria-label="搜索实验" onClick={()=>open()}><I id="search" size={18}/><span>搜索实验或器材</span><kbd>/</kbd></button>
-      <button className="round" title={pause?'继续动画':'暂停动画'} aria-label={pause?'继续动画':'暂停动画'} onClick={()=>setPause(!pause)}><I id={pause?'play':'pause'} size={16} fill={pause}/></button></div>
+      <button className="round" title={pause?'继续动画':'暂停动画'} aria-label={pause?'继续动画':'暂停动画'} onClick={()=>setPause(!pause)}><I id={pause?'play':'pause'} size={16} fill={pause}/></button>
+      <GitHubStars/></div>
     </div></header>
     <main className="wrap">
       <section className="hero">
