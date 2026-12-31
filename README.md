@@ -1,5 +1,7 @@
 # 实验仓 V5
 
+面向初高中物理、化学和生物学的 3D 交互实验库。后续开发请先读[逐个接入实验的方案](EXPERIMENTS.md)。
+
 ## 本地运行
 
 使用 Node.js 22.20 或更新的 22.x 版本。执行 `npm ci` 安装依赖，`npm run dev` 本地预览，`npm run check` 检查 TypeScript，`npm run build` 在 dist 生成离线站点。保留整个 dist 文件夹，直接打开其中的 index.html。已打包的离线版无需安装依赖。
