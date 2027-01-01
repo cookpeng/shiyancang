@@ -115,3 +115,150 @@ body:has(dialog[open]){overflow:hidden}dialog{width:min(620px,94vw);border:1px s
   .github-stars{padding-left:6px;gap:4px}
   .bar .brand{font-size:18px;gap:5px}
 }
+
+/* 首页交互 */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+@media(min-width:761px){nav{position:relative;left:auto}}
+nav:before{
+  content:"";position:absolute;left:0;width:var(--width);height:34px;border-radius:40px;pointer-events:none;
+  transform:translateX(var(--left));transition:transform .42s var(--ease),width .42s var(--ease);
+  background:linear-gradient(#292e3b,#1a1e29);
+  box-shadow:inset 0 1px #fff2,inset 0 0 0 1px #fff1,0 3px 10px #0004
+}
+nav button{position:relative}
+nav [aria-current],nav button:is(:hover,:focus-visible){color:white}
+@media(max-width:760px){nav:before{height:32px}}
+.primary,.primary:hover{
+  position:relative;overflow:hidden;background:linear-gradient(120deg,#fff,#e2e8ff);
+  box-shadow:inset 0 1px 1px white,0 4px 18px #91c6ff1c;transition:transform .24s,box-shadow .3s
+}
+.primary:hover{box-shadow:inset 0 1px 1px white,0 7px 28px #8fc7ff40}
+.primary:before{
+  content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-110%);
+  background:linear-gradient(110deg,transparent 20%,#fffd 48%,transparent 80%);transition:transform .7s
+}
+.primary:is(:hover,:focus-visible):before{transform:translateX(110%)}
+.actions svg,.explore .section-title svg,.card svg,.search kbd{transition:transform .42s var(--ease)}
+.primary:is(:hover,:focus-visible) svg,.explore .section-title button:hover svg{transform:translateX(5px)}
+.ghost:hover svg{transform:scale(1.14)}
+.ghost:hover,.round:hover,.search:hover{box-shadow:inset 0 1px #ffffff12,0 4px 18px #529fff12}
+.search:hover kbd{transform:translateY(-1px);color:white}
+.round[aria-pressed=true]{background:#537aff21;color:#9eb8ff;border-color:#77a2ff6e}
+button:not(.card):active,.actions a:active{transform:scale(.96)}
+.switcher{
+  border:1px solid #c0dbff24;border-radius:40px;padding:3px;
+  background:linear-gradient(118deg,#192337a8,#0c1220a6);backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px #ffffff0a,0 8px 22px #0003
+}
+.switcher button{border-radius:32px}
+.switcher button:hover,.switcher button[aria-pressed=true]{background:#bed9ff0b}
+.switcher button:after{bottom:2px;left:18px;right:18px}
+.switcher i{transition:box-shadow .25s,opacity .25s,scale .25s}
+.switcher button:hover i{opacity:1;scale:1.3}
+
+.card{
+  --x:76%;--y:42%;border:0;box-shadow:0 6px 18px #0002;
+  background:radial-gradient(ellipse at 82% 50%,hsl(var(--h) 88% 64%/.14),transparent 69%),linear-gradient(130deg,#141821,#0b0e16);
+  transition:transform .5s var(--ease),box-shadow .35s
+}
+.card:before,.card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+.card:before{
+  z-index:2;border:1px solid #ffffff20;
+  background:radial-gradient(180px circle at var(--x) var(--y),hsl(var(--h) 95% 76%/.62),transparent) border-box;
+  mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);mask-composite:exclude
+}
+.card:after{
+  background:radial-gradient(200px circle at var(--x) var(--y),hsl(var(--h) 95% 70%/.16),transparent);
+  opacity:0;transition:opacity .3s
+}
+.card:is(:hover,:focus-visible):after{opacity:1}
+.card:is(:hover,:focus-visible){transform:none;box-shadow:0 14px 32px #0004}
+.card canvas{transform:none;translate:0 -50%;transition:scale .8s var(--ease);transform-origin:68% 50%}
+.card:active{scale:.985}
+@media(prefers-reduced-motion:no-preference){
+  main:not(.paused) .card:is(:hover,:focus-visible){
+    transform:perspective(840px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateY(-4px)
+  }
+  main:not(.paused) .card:is(:hover,:focus-visible) svg{transform:translate(4px,-4px)}
+  main:not(.paused) .card:is(:hover,:focus-visible) canvas{scale:1.08}
+  .copy h1,.copy p,.copy .actions,.switcher,.card{animation:rise .85s var(--ease) backwards}
+  .copy p{animation-delay:.07s}.copy .actions{animation-delay:.14s}.switcher{animation-delay:.19s}
+  .stage{animation:reveal 1.15s var(--ease) backwards}
+  .c0{animation-delay:.06s}.c1{animation-delay:.12s}.c2{animation-delay:.18s}
+  main:not(.paused) .hint svg{animation:nudge 2.4s ease-in-out infinite}
+  .round[aria-pressed=true] svg{animation:pop .46s var(--ease)}
+  dialog[open],.demo{animation:rise .36s var(--ease) backwards}
+  dialog[open]::backdrop{animation:veil .28s ease-out}
+}
+@keyframes rise{from{opacity:0;translate:0 16px;filter:blur(5px)}}
+@keyframes reveal{from{opacity:0;scale:.969;filter:blur(9px)}}
+@keyframes nudge{25%{translate:-3px 0}75%{translate:3px 0}}
+@keyframes pop{0%{scale:.65}45%{scale:1.23}100%{scale:1}}
+@keyframes veil{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  nav:before,.primary:before,.card:after{transition:none}
+  .primary:before{display:none}
+}
+
+/* 学科卡片的互动预览 */
+.box:has(.demo) .list{max-height:none;overflow:visible}
+.demo{
+  position:relative;border-radius:18px;margin-bottom:18px;height:190px;display:flex;align-items:center;
+  background:radial-gradient(ellipse at 75% 48%,#22385c,#101521 65%);overflow:hidden
+}
+.detail .demo{margin-top:20px}
+.lab1{background:radial-gradient(ellipse at 75% 48%,#482638,#14131e 65%)}
+.lab2{background:radial-gradient(ellipse at 75% 48%,#143c30,#11181d 65%)}
+.demo canvas{position:absolute;right:0;top:0;width:53%;height:100%;object-fit:contain}
+.demoText{margin-left:5%;position:relative}
+.demoText strong{font-size:18px;font-weight:600}
+.demoText small{font-size:13px;display:block;margin-top:6px;color:#bcc5da}
+.miniBtns{display:flex;gap:8px;margin-top:20px}
+.miniBtns button{font-size:13px;background:#ffffff0b;border:1px solid #fff3;padding:6px 13px;border-radius:20px}
+.miniBtns button:enabled:hover,.miniBtns [aria-pressed=true]{background:#ffffff20}
+.miniBtns button:disabled{opacity:.5;cursor:default}
+@media(max-width:530px){
+  .demo{height:265px;justify-content:center;align-items:flex-end;text-align:center;padding-bottom:16px}
+  .demoText{margin:0}.demo canvas{height:155px;width:100%}
+  .demoText strong{font-size:16px}.miniBtns{justify-content:center;margin-top:12px}.demoText small{margin-top:3px}
+}
+@media(max-width:375px){
+  .filters button{padding:0 6px}
+  .box{padding:16px}
+  .card{padding:18px}
+}
+
+/* Keep the subject controls clear of the model on short viewports. */
+.hint{bottom:max(13%,calc(2% + 56px))}
+@media(max-width:960px){.hint{bottom:55px}}
+@media(max-width:760px){
+  .switcher{bottom:-32px}
+  .hint{bottom:9%}
+  .stage{margin-bottom:42px}
+}
+@media(min-width:961px) and (max-height:990px){
+  .bar{height:clamp(72px,9.4vh,84px)}
+  .hero{--hero-h:clamp(402px,calc(70vh - 80px),610px);min-height:min(var(--hero-h),max(500px,41.5vw))}
+  .copy{padding:22px 0}
+  h1{font-size:clamp(64px,min(5.85vw,9.4vh),92px)}
+  .stage{width:min(61%,calc((var(--hero-h) + 36px)*1.333));right:29%;transform:translate(50%,-50%)}
+  .card{height:clamp(152px,20vh,212px);padding:clamp(18px,2.65vh,27px)}
+  .card strong{margin:6px 0 4px}
+  .card canvas{max-width:clamp(170px,23vh,245px);right:2%}
+  .c0 canvas{max-width:clamp(190px,26vh,260px);right:1%}
+}
+@media(min-width:961px) and (max-height:790px){
+  .explore{padding-top:8px}
+  .explore .section-title{margin-bottom:16px}
+  .copy .actions{margin-top:26px}
+}
+@media(min-width:761px) and (max-width:960px){
+  .copy p{text-wrap:balance}
+  .card canvas{width:56%;right:1%}
+  .c2 canvas{max-width:176px}
+}
+@media(min-width:961px) and (min-height:991px){
+  .c2 canvas{width:56%;right:1%}
+}
+@media(max-width:760px){.c2 canvas{width:193px}}
+@media(max-width:360px){.card canvas{max-width:56%}}

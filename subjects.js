@@ -118,4 +118,17 @@ for(let i=0;i<120;i++){let a=i*TAU/120;if(i%30<8||i%30>22)line([86*sin(a),86*cos
 c.restore()}
 
 
-export function draw(ctx,i,time,f){c=ctx;c.save();[cradle,flask,leaf][i](time,f);c.restore()}
+export function draw(ctx,i,time,f,x=0,y=0){
+  c=ctx;mouseX=x;mouseY=y
+  c.save();[cradle,flask,leaf][i](time,f);c.restore()
+}
+
+export function drawPreview(ctx,i,time,two,zoom){
+  c=ctx;mouseX=mouseY=0
+  c.clearRect(0,0,564,400)
+  c.save();c.setTransform(2,0,0,2,22,0)
+  if(i===0)cradle(time,0,two,-Math.PI/2)
+  if(i===1)flask(time,0,time/3.8)
+  if(i===2)leaf(time,zoom*4)
+  c.restore()
+}
